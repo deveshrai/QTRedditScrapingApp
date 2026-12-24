@@ -1,0 +1,9 @@
+<RCC>
+    <qresource prefix="/assets">
+        <file>fonts/Inter-Regular.ttf</file>
+        <file>fonts/Inter-Medium.ttf</file>
+        <file>fonts/Inter-SemiBold.ttf</file>
+        <file>fonts/Inter-Bold.ttf</file>
+        <file>images/app-icon.png</file>
+    </qresource>
+</RCC>

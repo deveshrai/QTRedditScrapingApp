@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleName</key><string>Reddit PDF</string>
+    <key>CFBundleDisplayName</key><string>Reddit PDF</string>
+    <key>CFBundleExecutable</key><string>${EXECUTABLE_NAME}</string>
+    <key>CFBundleIdentifier</key><string>${PRODUCT_BUNDLE_IDENTIFIER}</string>
+    <key>CFBundleIconFile</key><string>${ASSETCATALOG_COMPILER_APPICON_NAME}</string>
+    <key>CFBundlePackageType</key><string>APPL</string>
+    <key>CFBundleShortVersionString</key><string>${QMAKE_SHORT_VERSION}</string>
+    <key>CFBundleVersion</key><string>${QMAKE_FULL_VERSION}</string>
+    <key>LSMinimumSystemVersion</key><string>${MACOSX_DEPLOYMENT_TARGET}</string>
+    <key>LSApplicationCategoryType</key><string>public.app-category.utilities</string>
+    <key>NSHumanReadableCopyright</key><string>© 2026 Devesh Rai. All rights reserved.</string>
+    <key>NSPrincipalClass</key><string>NSApplication</string>
+    <key>NSHighResolutionCapable</key><true/>
+    <key>NSSupportsAutomaticGraphicsSwitching</key><true/>
+    <key>NSDownloadsFolderUsageDescription</key><string>PDFs are saved to your Downloads folder.</string>
+</dict>
+</plist>

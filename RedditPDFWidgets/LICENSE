@@ -1,0 +1,26 @@
+Reddit → PDF (RedditPDFWidgets)
+Copyright (c) 2026 Devesh Rai. All rights reserved.
+
+PROPRIETARY LICENCE
+
+1. This software, meaning its source code, its compiled builds, its documentation and its
+   artwork (the "Software"), is the property of the copyright holder.
+
+2. No permission is granted. Without the prior written permission of the copyright holder
+   nobody may use, run, copy, modify, merge, publish, distribute, sublicense, sell, or make
+   derivative works of the Software or any part of it.
+
+3. That the source code or builds can be viewed or downloaded in a public place, such as
+   GitHub, gives no licence or right to use them. GitHub's Terms of Service let other GitHub
+   users view and fork a public repository within GitHub; nothing beyond that is allowed.
+
+4. Permission can only be given in writing by the copyright holder, and covers only what it
+   names. To ask for it, open an issue at
+   https://github.com/deveshrai/QTRedditScrapingApp/issues
+
+5. THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED. IN NO
+   EVENT SHALL THE COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY ARISING
+   FROM THE SOFTWARE OR ITS USE.
+
+Third-party components keep their own licences, which this licence does not restrict. They are
+listed in THIRD_PARTY.md.

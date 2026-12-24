@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Reddit PDF
+Comment=Save Reddit posts and their comments as PDFs
+Exec=redditpdf-widgets
+Icon=redditpdf-widgets
+Categories=Utility;Network;
+Terminal=false
+StartupWMClass=redditpdf-widgets
