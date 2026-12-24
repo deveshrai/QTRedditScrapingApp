@@ -13,7 +13,8 @@ class Sheet : public QWidget
     Q_OBJECT
 
 public:
-    // place() says where the panel goes in a window of this size.
+    // place() says where the panel goes in a window of this size. It keeps clear of the system's bars
+    // with the window's contentsMargins().
     Sheet(QWidget *window, const std::function<QRect(const QRect &area, const QWidget *panel)> &place);
     QWidget *panel() const { return m_panel; }
     void open();

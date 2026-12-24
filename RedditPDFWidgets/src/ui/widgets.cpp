@@ -1,5 +1,6 @@
 #include "widgets.h"
 
+#include <QAbstractItemView>
 #include <QEvent>
 #include <QLineEdit>
 #include <QPainter>
@@ -402,6 +403,11 @@ ComboBox::ComboBox(const QStringList &choices, QWidget *parent) : QComboBox(pare
     setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed);
     setMaxVisibleItems(8);
     setItemDelegate(new ChoiceDelegate(this));
+    // Round corners for the list. Now, because changing a window's flags while it opens hides it.
+    QWidget *popup = view()->parentWidget();
+    popup->setWindowFlags(popup->windowFlags() | Qt::FramelessWindowHint | Qt::NoDropShadowWindowHint);
+    popup->setAttribute(Qt::WA_TranslucentBackground);
+    view()->installEventFilter(this);
     setChoices(choices);
     connect(this, &QComboBox::activated, this, [this](int index) { emit picked(itemText(index)); });
 }
@@ -430,6 +436,33 @@ void ComboBox::initStyleOption(QStyleOptionComboBox *option) const
 }
 
 void ComboBox::wheelEvent(QWheelEvent *event) { event->ignore(); }
+
+// A finger opens the list when it lets go: pressing may be the start of scrolling the page, and the
+// release of the same tap could close a list that is only just opening.
+void ComboBox::mousePressEvent(QMouseEvent *event)
+{
+    if (!kTouch)
+        QComboBox::mousePressEvent(event);
+}
+
+void ComboBox::mouseReleaseEvent(QMouseEvent *event)
+{
+    if (!kTouch)
+        QComboBox::mouseReleaseEvent(event);
+    else if (event->button() == Qt::LeftButton && rect().contains(event->position().toPoint()))
+        showPopup();
+}
+
+// Android's back button closes an open list, not the app.
+bool ComboBox::eventFilter(QObject *watched, QEvent *event)
+{
+    if (event->type() == QEvent::KeyPress && static_cast<QKeyEvent *>(event)->key() == Qt::Key_Back) {
+        event->accept();
+        hidePopup();
+        return true;
+    }
+    return QComboBox::eventFilter(watched, event);
+}
 
 void showValue(QLineEdit *field, const QString &value)
 {

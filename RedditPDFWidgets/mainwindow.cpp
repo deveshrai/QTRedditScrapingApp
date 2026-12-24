@@ -12,7 +12,6 @@
 #include <QInputMethod>
 #include <QKeyEvent>
 #include <QPainter>
-#include <QScreen>
 #include <QStyleHints>
 #include <QTimer>
 
@@ -88,15 +87,16 @@ MainWindow::MainWindow(AppController *app, QWidget *parent)
 
     // The log and the saved files where there's no room beside the page: the whole window on a phone.
     m_activity = new Sheet(this, [this](const QRect &area, const QWidget *) {
+        const QMargins bars = contentsMargins();
+        m_activity->panel()->layout()->setContentsMargins(QMargins(16, 8, 16, 16) + (m_compact ? bars : QMargins()));
         if (m_compact)
             return area;
-        const QRect inside = area.marginsRemoved(contentsMargins());
+        const QRect inside = area.marginsRemoved(bars);
         const QSize size(qMin(720, inside.width() - 48), qMin(680, inside.height() - 48));
         return QRect(inside.center() - QPoint(size.width() / 2, size.height() / 2), size);
     });
     m_activity->setObjectName("activity"_L1);
     auto sheetColumn = new QVBoxLayout(m_activity->panel());
-    sheetColumn->setContentsMargins(16, 8, 16, 16);
     sheetColumn->setSpacing(6);
     auto sheetTop = new QHBoxLayout;
     auto closeButton = new IconButton(Icons::close, tr("Close"));
@@ -127,10 +127,8 @@ MainWindow::MainWindow(AppController *app, QWidget *parent)
     const auto look = [app] { applyTheme(app->form()->theme); };
     connect(app, &AppController::formChanged, this, look);
     connect(QGuiApplication::styleHints(), &QStyleHints::colorSchemeChanged, this, look);
-    if (kTouch) {
+    if (kTouch)
         connect(QGuiApplication::inputMethod(), &QInputMethod::visibleChanged, this, &MainWindow::syncKeyboard);
-        connect(QGuiApplication::inputMethod(), &QInputMethod::keyboardRectangleChanged, this, &MainWindow::syncKeyboard);
-    }
 
     ui->centralwidget->setFocusPolicy(Qt::ClickFocus);
     showPage(Posts);
@@ -189,19 +187,14 @@ void MainWindow::syncStatus()
     m_status->setVisible(!m_keyboard && (!m_compact || m_app->busy() || m_recent->isActive()));
 }
 
+// The on-screen keyboard is part of the window's safe area, so the page ends above it by itself.
+// The bars at the bottom make room for the page then.
 void MainWindow::syncKeyboard()
 {
-    const QInputMethod *input = QGuiApplication::inputMethod();
-    int covered = 0;
-    if (input->isVisible()) {
-        const qreal height = input->keyboardRectangle().height();
-        covered = qRound(height > this->height() ? height / devicePixelRatio() : height);
-    }
-    if (covered == m_keyboard)
+    const bool shown = QGuiApplication::inputMethod()->isVisible();
+    if (shown == m_keyboard)
         return;
-    m_keyboard = covered;
-    // The system's bar at the bottom is part of what the keyboard covers.
-    ui->grid->setContentsMargins(0, 0, 0, qMax(0, covered - ui->centralwidget->contentsMargins().bottom()));
+    m_keyboard = shown;
     arrange();
 }
 

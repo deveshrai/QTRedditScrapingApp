@@ -38,6 +38,8 @@ Sheet::Sheet(QWidget *window, const std::function<QRect(const QRect &, const QWi
     hide();
     setFocusPolicy(Qt::StrongFocus);
     window->installEventFilter(this);
+    // place() decides about the system's bars, not the layout.
+    m_panel->setAttribute(Qt::WA_ContentsMarginsRespectsSafeArea, false);
 }
 
 void Sheet::open()
@@ -73,6 +75,8 @@ bool Sheet::eventFilter(QObject *watched, QEvent *event)
 {
     if (watched == parentWidget() && event->type() == QEvent::Resize)
         setGeometry(parentWidget()->rect());
+    else if (watched == parentWidget() && event->type() == QEvent::ContentsRectChange && m_open)
+        arrange();
     return QWidget::eventFilter(watched, event);
 }
 
@@ -117,8 +121,9 @@ void Sheet::keyPressEvent(QKeyEvent *event)
 
 // ErrorSheet -------------------------------------------------------------------------------------
 
-static QRect placeError(const QRect &area, const QWidget *panel)
+static QRect placeError(const QRect &window, const QWidget *panel)
 {
+    const QRect area = window.marginsRemoved(panel->window()->contentsMargins());
     const int width = qMin(480, area.width() - 32);
     const auto page = panel->findChild<QScrollArea *>();
     const int text = page->widget()->heightForWidth(width - 40);

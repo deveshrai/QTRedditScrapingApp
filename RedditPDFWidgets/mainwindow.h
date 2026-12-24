@@ -42,7 +42,7 @@ protected:
 private:
     void arrange();        // for the window's size
     void syncStatus();     // whether the status line shows
-    void syncKeyboard();   // keeps clear of the on-screen keyboard
+    void syncKeyboard();   // hides the bars for the on-screen keyboard
 
     Ui::MainWindow *ui;
     AppController *m_app;
@@ -53,6 +53,6 @@ private:
     Toast *m_toast;
     QTimer *m_recent; // the status line stays a moment after a job, on a phone
     bool m_compact = false;
-    int m_keyboard = 0;
+    bool m_keyboard = false; // the on-screen one shows
 };
 #endif // MAINWINDOW_H

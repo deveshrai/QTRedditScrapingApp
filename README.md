@@ -9,6 +9,8 @@ A C++/Qt 6 port of [RedditPDFScraperForClaude](https://github.com/deveshrai/Redd
 
 Both share the core in `common/` (included through `common/common.pri`). No browser engine is used: pages come over plain HTTP, and the PDFs are laid out by Qt (`QTextDocument` printed to `QPdfWriter`).
 
+A newer Widgets app for desktop, phone and tablet, with the features of the [Qt Quick version](https://github.com/deveshrai/QTQuickRedditPDFScraper), is in [`RedditPDFWidgets/`](RedditPDFWidgets/README.md).
+
 ## Build
 
 You need Qt 6 with the **Core, Gui, Network and Widgets** modules (Widgets only for the GUI). Qt WebEngine and Chromium are not needed.

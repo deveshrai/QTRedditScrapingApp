@@ -253,10 +253,6 @@ public:
             field->setAttribute(Qt::WA_Hover);
         } else if (qobject_cast<QComboBox *>(widget)) {
             widget->setAttribute(Qt::WA_Hover);
-        } else if (widget->inherits("QComboBoxPrivateContainer")) { // round corners for the list
-            widget->setWindowFlag(Qt::FramelessWindowHint);
-            widget->setWindowFlag(Qt::NoDropShadowWindowHint);
-            widget->setAttribute(Qt::WA_TranslucentBackground);
         }
     }
     using QProxyStyle::polish;
