@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.21)
-project(RedditPDFWidgets VERSION 1.0.1 LANGUAGES CXX)
+project(RedditPDFWidgets VERSION 3.1 LANGUAGES CXX)
 if(APPLE)
     enable_language(OBJCXX)
 endif()
@@ -111,7 +111,7 @@ elseif(ANDROID)
         QT_ANDROID_PACKAGE_SOURCE_DIR ${CMAKE_CURRENT_SOURCE_DIR}/android
         QT_ANDROID_PACKAGE_NAME com.deveshrai.redditpdf.widgets
         QT_ANDROID_VERSION_NAME ${PROJECT_VERSION}
-        QT_ANDROID_VERSION_CODE 1)
+        QT_ANDROID_VERSION_CODE 301)
     # HTTPS needs OpenSSL in the package; Qt Creator downloads it into the Android SDK. Quarry's Qt
     # has its own and packs it by itself.
     find_path(ANDROID_OPENSSL_DIR android_openssl.cmake HINTS ${ANDROID_SDK_ROOT}/android_openssl NO_CMAKE_FIND_ROOT_PATH)

@@ -73,7 +73,7 @@ ios {
 android {
     ANDROID_PACKAGE_SOURCE_DIR = $$PWD/android
     ANDROID_VERSION_NAME = $$VERSION
-    ANDROID_VERSION_CODE = 1
+    ANDROID_VERSION_CODE = 301
     ANDROID_PACKAGE_NAME = com.deveshrai.redditpdf.widgets
     # HTTPS needs OpenSSL in the package. Qt Creator downloads it: Preferences > SDKs > Android >
     # OpenSSL. Another copy can be given with  qmake ANDROID_OPENSSL=/path/to/android_openssl

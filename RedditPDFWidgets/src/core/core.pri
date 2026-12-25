@@ -1,6 +1,6 @@
 # The part without a window: reading Reddit and writing PDFs. The app and the tests share it.
 
-VERSION = 1.0.1
+VERSION = 3.1
 QT += core gui network
 CONFIG += c++20
 INCLUDEPATH += $$PWD
