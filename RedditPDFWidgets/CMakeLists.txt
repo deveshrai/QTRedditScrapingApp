@@ -112,12 +112,13 @@ elseif(ANDROID)
         QT_ANDROID_PACKAGE_NAME com.deveshrai.redditpdf.widgets
         QT_ANDROID_VERSION_NAME ${PROJECT_VERSION}
         QT_ANDROID_VERSION_CODE 1)
-    # HTTPS needs OpenSSL in the package; Qt Creator downloads it into the Android SDK.
+    # HTTPS needs OpenSSL in the package; Qt Creator downloads it into the Android SDK. Quarry's Qt
+    # has its own and packs it by itself.
     find_path(ANDROID_OPENSSL_DIR android_openssl.cmake HINTS ${ANDROID_SDK_ROOT}/android_openssl NO_CMAKE_FIND_ROOT_PATH)
     if(ANDROID_OPENSSL_DIR)
         include(${ANDROID_OPENSSL_DIR}/android_openssl.cmake)
         add_android_openssl_libraries(RedditPDFWidgets)
-    else()
+    elseif(NOT EXISTS ${QT6_INSTALL_PREFIX}/openssl)
         message(WARNING "No android_openssl: the app may not be able to load anything.")
     endif()
 endif()

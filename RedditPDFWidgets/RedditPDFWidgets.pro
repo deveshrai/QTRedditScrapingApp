@@ -77,9 +77,10 @@ android {
     ANDROID_PACKAGE_NAME = com.deveshrai.redditpdf.widgets
     # HTTPS needs OpenSSL in the package. Qt Creator downloads it: Preferences > SDKs > Android >
     # OpenSSL. Another copy can be given with  qmake ANDROID_OPENSSL=/path/to/android_openssl
+    # Quarry's Qt has its own and packs it by itself.
     isEmpty(ANDROID_OPENSSL): ANDROID_OPENSSL = $$(ANDROID_SDK_ROOT)/android_openssl
     exists($$ANDROID_OPENSSL/openssl.pri): include($$ANDROID_OPENSSL/openssl.pri)
-    else: warning("No android_openssl in $$ANDROID_OPENSSL: the app won't be able to load anything.")
+    else: !exists($$[QT_INSTALL_PREFIX]/openssl): warning("No android_openssl in $$ANDROID_OPENSSL: the app won't be able to load anything.")
 }
 
 win32: RC_ICONS = windows/app.ico
