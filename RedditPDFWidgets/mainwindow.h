@@ -43,6 +43,7 @@ private:
     void arrange();        // for the window's size
     void syncStatus();     // whether the status line shows
     void syncKeyboard();   // hides the bars for the on-screen keyboard
+    void fitWindow();      // Android: into the part of the window the app has
 
     Ui::MainWindow *ui;
     AppController *m_app;

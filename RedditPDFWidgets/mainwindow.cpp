@@ -12,8 +12,10 @@
 #include <QInputMethod>
 #include <QKeyEvent>
 #include <QPainter>
+#include <QScreen>
 #include <QStyleHints>
 #include <QTimer>
+#include <QWindow>
 
 using namespace Qt::StringLiterals;
 
@@ -129,6 +131,9 @@ MainWindow::MainWindow(AppController *app, QWidget *parent)
     connect(QGuiApplication::styleHints(), &QStyleHints::colorSchemeChanged, this, look);
     if (kTouch)
         connect(QGuiApplication::inputMethod(), &QInputMethod::visibleChanged, this, &MainWindow::syncKeyboard);
+#ifdef Q_OS_ANDROID
+    connect(screen(), &QScreen::availableGeometryChanged, this, &MainWindow::fitWindow);
+#endif
 
     ui->centralwidget->setFocusPolicy(Qt::ClickFocus);
     showPage(Posts);
@@ -198,9 +203,25 @@ void MainWindow::syncKeyboard()
     arrange();
 }
 
+// In a window with a title bar (DeX, desktop windows), Android puts the app below that bar. Qt makes a
+// window that draws behind the system bars as high as the two together, so its lower end was cut off.
+// The screen's available geometry is the part the app really has.
+void MainWindow::fitWindow()
+{
+    // Later: Qt is still busy with the new size, and sets its own after telling about the screen's.
+    QTimer::singleShot(0, this, [this] {
+        const QRect room = screen()->availableGeometry();
+        if (windowHandle() && !room.isEmpty() && windowHandle()->geometry() != room)
+            windowHandle()->setGeometry(room);
+    });
+}
+
 void MainWindow::resizeEvent(QResizeEvent *event)
 {
     arrange();
+#ifdef Q_OS_ANDROID
+    fitWindow();
+#endif
     QMainWindow::resizeEvent(event);
 }
 
