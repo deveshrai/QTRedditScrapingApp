@@ -162,7 +162,7 @@ QWidget *SettingsPage::folderCard()
         dialog->setAttribute(Qt::WA_DeleteOnClose);
         dialog->setFileMode(QFileDialog::Directory);
         dialog->setOption(QFileDialog::ShowDirsOnly);
-        connect(dialog, &QFileDialog::urlSelected, m_app, &AppController::setOutFolder);
+        connect(dialog, &QFileDialog::urlSelected, m_app, &AppController::setOutFolder, Qt::SingleShotConnection);
         dialog->open();
     });
     connect(useDefault, &Button::clicked, m_app, [this] { m_app->setOutFolder({}); });

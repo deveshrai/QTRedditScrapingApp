@@ -18,7 +18,7 @@ cmake -S . -B build -DCMAKE_PREFIX_PATH=~/Qt/6.12.0/macos && cmake --build build
 
 Core tests: `tests/tests.pro`.
 
-Built and tried on macOS and Android. The packaging files for iOS, Windows and Linux come from the
+Built and tried on macOS, and on Android (from a Mac and in Quarry, on the tablet itself). The packaging files for iOS, Windows and Linux come from the
 Qt Quick app and have not been built here yet.
 
 ### Reddit API key

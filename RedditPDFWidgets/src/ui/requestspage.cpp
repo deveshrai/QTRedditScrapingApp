@@ -163,7 +163,8 @@ void RequestsPage::importStarred()
     dialog->setFileMode(QFileDialog::ExistingFile);
     if (!m_app->mobile())
         dialog->setNameFilter(tr("JSON files (*.json)"));
-    connect(dialog, &QFileDialog::urlSelected, m_app, &AppController::importStarred);
+    // Once: on Android the dialog sends this twice, and the second time nothing is new.
+    connect(dialog, &QFileDialog::urlSelected, m_app, &AppController::importStarred, Qt::SingleShotConnection);
     dialog->open();
 }
 
@@ -179,6 +180,6 @@ void RequestsPage::exportStarred()
     dialog->setNameFilter(tr("JSON files (*.json)"));
     dialog->setDefaultSuffix("json"_L1);
     dialog->selectFile("reddit-pdf-starred.json"_L1);
-    connect(dialog, &QFileDialog::urlSelected, m_app, &AppController::exportStarred);
+    connect(dialog, &QFileDialog::urlSelected, m_app, &AppController::exportStarred, Qt::SingleShotConnection);
     dialog->open();
 }
